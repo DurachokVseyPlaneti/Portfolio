@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Елизавета Петрухан — Портфолио</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f12;
+            --card: #1a1a1f;
+            --accent: #c9a87c;
+            --accent-soft: rgba(201, 168, 124, 0.15);
+            --text: #e8e6e3;
+            --text-muted: #a0a0a8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Фоновый градиент */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(201, 168, 124, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(120, 100, 180, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 0 60px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 8vw, 4.2rem);
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 540px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .tag {
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .scroll-hint {
+            color: var(--text-muted);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+
+        section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 32px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        /* About */
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 640px;
+            margin-bottom: 24px;
+        }
+
+        .about-text strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .projects-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: rgba(201, 168, 124, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-status {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Interests */
+        .interests {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .interest-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .interest-icon {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .interest-title {
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .interest-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Dream */
+        .dream-box {
+            background: linear-gradient(135deg, rgba(201, 168, 124, 0.1), rgba(120, 100, 180, 0.08));
+            border: 1px solid rgba(201, 168, 124, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .dream-box p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--text);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 40px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero {
+                padding: 60px 0 40px;
+            }
+            section {
+                padding: 60px 0;
+            }
+            .dream-box {
+                padding: 28px 20px;
+            }
+            .dream-box p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero -->
+        <header class="hero">
+            <div class="hero-badge">Портфолио</div>
+            <h1>Елизавета<br>Петрухан</h1>
+            <p class="hero-subtitle">
+                Ученица 4 курса колледжа IT TOP.<br>
+                Разрабатываю проекты и учусь жить осознанно.
+            </p>
+            <div class="hero-meta">
+                <span class="tag">Frontend & Backend</span>
+                <span class="tag">4 курс</span>
+                <span class="tag">IT TOP</span>
+            </div>
+            <div class="scroll-hint">↓ дальше обо мне</div>
+        </header>
+
+        <!-- About -->
+        <section id="about">
+            <h2 class="section-title">Обо мне</h2>
+            <p class="about-text">
+                Я — <strong>Елизавета Петрухан</strong>, студентка 4 курса колледжа IT TOP. 
+                Учусь, работаю над проектами и стараюсь находить баланс между учёбой, 
+                творчеством и заботой о близких.
+            </p>
+            <p class="about-text">
+                Помимо программирования, я занимаюсь саморазвитием, изучаю литературу, 
+                пишу стихи и забочусь о своём младшем полуторогодовалом брате.
+            </p>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <h2 class="section-title">Проекты</h2>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-status">Завершён</div>
+                    <h3 class="project-title">Игра в карты</h3>
+                    <p class="project-desc">
+                        Карточная игра, разработанная в рамках учебных проектов. 
+                        Реализована логика игры и интерфейс.
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-status">Завершён</div>
+                    <h3 class="project-title">Telegram-бот для коммунальных услуг</h3>
+                    <p class="project-desc">
+                        Бот, который помогает пользователям взаимодействовать 
+                        с сервисами коммунальных услуг прямо в Telegram.
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-status">В работе · Дипломный проект</div>
+                    <h3 class="project-title">Интернет-магазин 3D-распечаток</h3>
+                    <p class="project-desc">
+                        Полноценный интернет-магазин по продаже 3D-распечаток. 
+                        Дипломный проект, над которым сейчас активно работаю.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Interests -->
+        <section id="interests">
+            <h2 class="section-title">Чем живу</h2>
+            <div class="interests">
+                <div class="interest-item">
+                    <div class="interest-icon">📚</div>
+                    <div class="interest-title">Литература</div>
+                    <div class="interest-desc">Изучаю и читаю</div>
+                </div>
+                <div class="interest-item">
+                    <div class="interest-icon"> </div>
+                    <div class="interest-title">Стихи</div>
+                    <div class="interest-desc">Пишу свои тексты</div>
+                </div>
+                <div class="interest-item">
+                    <div class="interest-icon"> </div>
+                    <div class="interest-title">Семья</div>
+                    <div class="interest-desc">Забота о младшем брате</div>
+                </div>
+                <div class="interest-item">
+                    <div class="interest-icon"> </div>
+                    <div class="interest-title">Саморазвитие</div>
+                    <div class="interest-desc">Постоянный рост</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dream -->
+        <section>
+            <div class="dream-box">
+                <p>«Мечтаю о спокойной жизни со своим молодым человеком»</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>Елизавета Петрухан · 2025</p>
+            <p style="margin-top: 8px; font-size: 0.85rem;">Сделано с вниманием к деталям</p>
+        </footer>
+    </div>
+</body>
+</html>
